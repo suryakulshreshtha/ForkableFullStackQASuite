@@ -6,11 +6,13 @@ against pydantic models so contract drift (API changes shape) fails loudly
 instead of silently breaking downstream UI/chart tests that consume the
 same field.
 """
+
 from __future__ import annotations
+
+from typing import TypeVar
 
 import requests
 from pydantic import BaseModel, EmailStr
-from typing import Optional, Type, TypeVar
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -26,14 +28,16 @@ class LoginResponse(BaseModel):
 
 
 class ApiClient:
-    def __init__(self, base_url: str, auth_token: Optional[str] = None):
+    def __init__(self, base_url: str, auth_token: str | None = None):
         self.base_url = base_url.rstrip("/")
         self.session = requests.Session()
         if auth_token:
             self.session.headers["Authorization"] = f"Bearer {auth_token}"
 
-    def login(self, email: str, password: str) -> tuple[int, Optional[LoginResponse]]:
-        res = self.session.post(f"{self.base_url}/auth/login", json={"email": email, "password": password})
+    def login(self, email: str, password: str) -> tuple[int, LoginResponse | None]:
+        res = self.session.post(
+            f"{self.base_url}/auth/login", json={"email": email, "password": password}
+        )
         body = None
         if res.headers.get("content-type", "").startswith("application/json"):
             try:
@@ -42,14 +46,14 @@ class ApiClient:
                 body = None
         return res.status_code, body
 
-    def get(self, path: str, schema: Type[T]) -> tuple[int, Optional[T]]:
+    def get(self, path: str, schema: type[T]) -> tuple[int, T | None]:
         res = self.session.get(f"{self.base_url}{path}")
         body = None
         if res.ok:
             body = schema.model_validate(res.json())
         return res.status_code, body
 
-    def post(self, path: str, data: dict, schema: Type[T]) -> tuple[int, Optional[T]]:
+    def post(self, path: str, data: dict, schema: type[T]) -> tuple[int, T | None]:
         res = self.session.post(f"{self.base_url}{path}", json=data)
         body = None
         if res.ok:

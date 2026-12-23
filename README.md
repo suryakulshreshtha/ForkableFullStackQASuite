@@ -122,6 +122,12 @@ cp .env.example .env   # fill in real values
 pytest
 ```
 
+**Checks that need no app, database or secrets** (CI runs these on every push and pull request)
+```bash
+cd ts-suite && npm ci && npm run lint && npx tsc --noEmit && npx playwright test --list && cd ..
+cd py-suite && pip install -r requirements-dev.txt && ruff check . && ruff format --check . && pytest --collect-only -q
+```
+
 ## 🤝 Open to
 
 Feedback on the shared-test-plan model for multi-team suites, and on the

@@ -6,9 +6,12 @@ match this system: the CRM's dashboard chart shows an employee's utilization
 percentage over time. Mirrors
 ts-suite/tests/charts/employeeUtilizationChart.spec.ts exactly.
 """
+
 import os
+
 import pytest
 from pydantic import BaseModel
+
 from src.api.api_client import ApiClient
 
 
@@ -19,7 +22,9 @@ class UtilizationData(BaseModel):
 
 @pytest.mark.charts
 def test_chart_001_employee_utilization_chart_matches_api_data(page, api_base_url):
-    employee_id = os.environ.get("QA_SAMPLE_EMPLOYEE_ID", "EMP-1001")  # adjust to a real seeded employee
+    employee_id = os.environ.get(
+        "QA_SAMPLE_EMPLOYEE_ID", "EMP-1001"
+    )  # adjust to a real seeded employee
 
     api = ApiClient(api_base_url)
     status, api_data = api.get(f"/employees/{employee_id}/utilization", UtilizationData)
@@ -28,7 +33,9 @@ def test_chart_001_employee_utilization_chart_matches_api_data(page, api_base_ur
     assert api_data is not None
 
     page.goto(f"/employees/{employee_id}")
-    canvas = page.locator("canvas#employee-utilization-chart")  # adjust to actual canvas id
+    canvas = page.locator(
+        "canvas#employee-utilization-chart"
+    )  # adjust to actual canvas id
     canvas.wait_for(state="visible")
 
     chart_data = page.evaluate(

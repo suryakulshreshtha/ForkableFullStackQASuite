@@ -24,11 +24,11 @@ export class DbClient {
     });
   }
 
-  async query<T = any>(queryText: string, params: Record<string, unknown> = {}): Promise<T[]> {
+  async query<T = Record<string, unknown>>(queryText: string, params: Record<string, unknown> = {}): Promise<T[]> {
     if (!this.pool) throw new Error('DbClient not connected — call connect() first');
     const req = this.pool.request();
     for (const [key, value] of Object.entries(params)) {
-      req.input(key, value as any);
+      req.input(key, value);
     }
     const result = await req.query(queryText);
     return result.recordset as T[];

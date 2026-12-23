@@ -7,9 +7,12 @@ never inline in a test file — so a markup change means one edit.
 Must target the SAME elements as ts-suite/src/pages/LoginPage.ts — check
 that file before inventing a different locator for the same element.
 """
+
 from __future__ import annotations
-from playwright.sync_api import Page, Locator, expect
+
 import re
+
+from playwright.sync_api import Locator, Page, expect
 
 
 class LoginPage:

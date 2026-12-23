@@ -1,0 +1,12 @@
+# Lint settings for the Python suite. CI runs `ruff check .` in py-suite with the
+# ruff version pinned in requirements-dev.txt.
+target-version = "py311"
+# Only .py files: code samples in the Markdown docs stay as written.
+extend-exclude = ["*.md"]
+
+[lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]  # long lines: some locators and assertions read better unwrapped
+
+[lint.isort]
+known-first-party = ["src"]

@@ -8,9 +8,11 @@ Mirrors ts-suite/src/db/dbClient.ts. Keep this READ-mostly in tests; prefer
 the API layer for creating state, and direct SQL for verification and for
 cleanup that must be guaranteed regardless of API behavior.
 """
+
 from __future__ import annotations
 
 import os
+
 import pyodbc
 
 
@@ -35,7 +37,9 @@ class DbClient:
         cursor = self.conn.cursor()
         cursor.execute(sql, params)
         columns = [col[0] for col in cursor.description]
-        return [dict(zip(columns, row)) for row in cursor.fetchall()]
+        # strict=True: every row has exactly one value per column; anything else
+        # is a driver bug worth an error, not a dict with silently missing keys.
+        return [dict(zip(columns, row, strict=True)) for row in cursor.fetchall()]
 
     # Users = login accounts (who can sign in). Employees = the CRM's actual
     # tracked entity (position, utilization, availability, projects, skills).
@@ -58,7 +62,9 @@ class DbClient:
     # independent of what the UI or dashboard chart renders.
 
     def find_employee_by_id(self, employee_id) -> dict | None:
-        rows = self.query("SELECT TOP 1 * FROM Employees WHERE EmployeeId = ?", (employee_id,))
+        rows = self.query(
+            "SELECT TOP 1 * FROM Employees WHERE EmployeeId = ?", (employee_id,)
+        )
         return rows[0] if rows else None
 
     def get_employee_utilization(self, employee_id) -> dict | None:

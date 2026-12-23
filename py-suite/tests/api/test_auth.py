@@ -1,5 +1,7 @@
 """Maps to shared-test-plan.md: AUTH-001, AUTH-002, AUTH-003"""
+
 import pytest
+
 from src.api.api_client import ApiClient
 
 
@@ -21,7 +23,9 @@ def test_auth_001_valid_credentials_return_200_and_token(api, standard_user):
 
 @pytest.mark.api
 def test_auth_002_invalid_password_returns_401(api, standard_user):
-    res = api.raw_post("/auth/login", {"email": standard_user["email"], "password": "wrong-password"})
+    res = api.raw_post(
+        "/auth/login", {"email": standard_user["email"], "password": "wrong-password"}
+    )
     assert res.status_code == 401
     # NOTE: adjust once the real error response shape is confirmed —
     # assert against the structured error schema directly if one exists.

@@ -19,3 +19,6 @@ py-suite/.venv/
 
 # Real (non-example) test data
 shared-test-data/users.json
+
+# macOS folder metadata
+.DS_Store

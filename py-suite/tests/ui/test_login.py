@@ -5,7 +5,9 @@ NOTE: intentionally does NOT use storage_state_path (it's testing the login
 flow itself). Other UI tests should depend on storage_state_path to skip
 logging in via the UI every test.
 """
+
 import pytest
+
 from src.pages.login_page import LoginPage
 
 
