@@ -15,7 +15,7 @@
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.48.0",
     "@types/mssql": "^12.3.2",
-    "@types/node": "^20.14.0",
+    "@types/node": "^26.6.12",
     "dotenv": "^16.4.0",
     "eslint": "^10.17.0",
     "mssql": "^12.8.9",
